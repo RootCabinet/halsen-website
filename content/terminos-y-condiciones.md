@@ -5,64 +5,64 @@ draft: false
 description: "Términos y Condiciones de uso del sitio web, estimador y servicios de maquila en HALSEN."
 ---
 
-Bienvenido a **HALSEN** (Soluciones Industriales y Arquitectónicas). Al utilizar nuestra plataforma web, nuestro Estimador de Lista de Corte o al contratar nuestros servicios de maquila de corte CNC y enchapado de cantos, aceptas los presentes Términos y Condiciones. Te pedimos leerlos detenidamente.
+Al utilizar nuestra plataforma web, nuestro Estimador de Lista de Corte o al contratar nuestros servicios de maquila de corte CNC y enchapado de cantos, aceptas los presentes Términos y Condiciones. Te pedimos leerlos detenidamente.
 
 ---
 
-### 1. Naturaleza del Estimador Web y Algoritmo de Cálculo
+## 1. Naturaleza del Estimador Web y Algoritmo de Cálculo
 
-* **Cálculo Exacto de Maquinado y Cantos:** La herramienta *"Estimador de Lista de Corte"* en nuestro sitio web realiza un cálculo geométrico directo y preciso de los **metros lineales de corte (perímetro de brocado)** y los **metros lineales de cubrecanto requeridos**, basándose estrictamente en las dimensiones y bordes seleccionados (L1, L2, A1, A2) por el usuario.
-* **Cálculo de Tableros por Superficie ($m^2$):** La cantidad de hojas de material (tableros $2440 \times 1220$ mm) mostrada por el estimador se determina mediante el cálculo de la superficie total en metros cuadrados ($m^2$) más un margen técnico de rendimiento. La plataforma web **no ejecuta un anidado vectorial (Nesting) en tiempo real** para la distribución de piezas.
-* **Cotización Formal Definitiva:** El número final de hojas necesarias, el porcentaje de aprovechamiento real y el costo total definitivo del proyecto serán confirmados exclusivamente por un asesor de **HALSEN** vía WhatsApp, tras procesar tu lista de despiece en nuestro software de optimización y nesting industrial.
-
----
-
-### 2. Proceso de Cotización, Anticipos y Modalidades de Pago
-
-1. **Atención y Validación Directa:** La recepción de listas de despiece, revisión de vectores y aprobación de cotizaciones formales se realiza de manera directa vía WhatsApp.
-2. **Modalidad Maquila Pura (Cliente Aporta Materiales):**
-   * Cuando el cliente suministra la totalidad de los tableros (melamina, MDF, triplay) y cubrecantos, no es obligatorio realizar un anticipo del 50% para programar la producción. El pago del servicio de maquinado y enchapado se liquida al momento de la entrega o previo al despacho de las piezas en nuestro taller.
-3. **Modalidad Suministro de Materiales (HALSEN Aporta Materiales):**
-   * Cuando el cliente solicita que **HALSEN** provea los tableros, herrajes o cubrecantos, se requerirá un **anticipo obligatorio del 50% al 70%** (dependiendo del tipo de tablero y exclusividad de la melamina) sobre el total de la cotización para proceder con la compra de insumos e ingresar la orden a la cola de producción.
+* **Cálculo de Maquinado y Cantos:** La herramienta “Estimador de Lista de Corte” en nuestro sitio web realiza un cálculo geométrico directo del recorrido de corte y de los metros lineales de cubrecanto requeridos, con base en las dimensiones y bordes seleccionados (L1, L2, A1, A2) por el usuario.
+* **Cálculo de Tableros por Superficie (m²):** La cantidad de hojas de material (tableros de 2440 × 1220 mm) mostrada por el estimador se determina mediante la superficie total en m² más un margen técnico de rendimiento. La plataforma web no ejecuta un anidado vectorial (Nesting) en tiempo real para la distribución de piezas.
+* **Cotización Formal y Moneda:** Los montos de referencia se expresan en MXN y, salvo indicación expresa en contrario, las tarifas de servicio se cotizan **Sin IVA** (aplicando el 16 % de IVA correspondiente en la facturación/resumen fiscal). El número final de hojas, el aprovechamiento real y el costo definitivo se confirman por WhatsApp tras procesar el despiece en nuestro software de nesting.
 
 ---
 
-### 3. Promesa de Entrega (48 Horas) y Recepción de Insumos
+## 2. Proceso de Cotización, Pagos y Facilitación de Materiales
 
-* **Inicio del Reloj de Entrega:** Nuestra promesa de servicio de **entrega en 48 horas hábiles** comienza a correr **únicamente cuando el 100% del material requerido (tableros y cubrecantos) se encuentre físicamente en nuestras instalaciones** en Chipilo, Puebla, y se haya validado la lista de despiece definitiva.
-* **Provisión de Material por el Cliente:** Si el cliente suministra los tableros, estos deberán entregarse limpios, rectos, libres de humedad, grapas o contaminantes que puedan dañar la cama de vacío, los broqueros o las herramientas de la maquinaria CNC y enchapadora.
-
----
-
-### 4. Tolerancias Técnicas, Astillado y Control de Calidad
-
-* **Precisión Sub-milimétrica:** Nuestros procesos de ruteado CNC de alta velocidad y enchapado automático con adhesivo PUR operan bajo estrictos estándares industriales de calidad.
-* **Tolerancia Dimensional:** Dada la naturaleza elástica, tensiones internas y variaciones de fábrica de los tableros (variaciones de espesor nominal del fabricante), se establece una tolerancia técnica dimensional de hasta **±0.5 mm**.
-* **Tolerancia de Astillado (Despostillado / Edge Breakout):**
-  * **Piezas Enchapadas (Con Canto PVC/ABS):** Garantizamos un acabado impecable sin astillado visible en las caras terminadas, gracias al pre-fresado de la enchapadora y adhesivo PUR de alta adherencia.
-  * **Cortes CNC Directos (Sin Enchapado):** En melaminas y tableros recubiertos de baja densidad o papel melamínico delgado, se considera dentro del estándar técnico normal un despostillado micro-milimétrico (menor a **0.8 mm** en la cara inferior de salida de la broca). Para requerimientos de cero astillado en ambas caras sin enchapado, el cliente deberá solicitar explícitamente el uso de brocas de compresión especiales al momento de cotizar.
-* **Revisiones de Lista:** HALSEN maquina exactamente lo que figura en la lista de despiece aprobada por el cliente. Es responsabilidad del usuario revisar medidas, cantidades y bordes a enchapar (L1, L2, A1, A2) en el resumen de cotización antes de autorizar la producción.
+* **Atención y Validación Directa:** La recepción de listas de despiece, revisión de vectores y aprobación de cotizaciones formales se realiza directamente vía WhatsApp.
+* **Modalidad Maquila Pura (Sin Anticipo):** Cuando el cliente aporta la totalidad de los tableros (melamina, MDF, triplay) y cubrecantos, no se requiere anticipo. El inicio de la producción está condicionado a que el 100 % del material esté físicamente en el taller. El pago del servicio de maquinado y enchapado se liquida **al terminar la maquila**, previo a la entrega o despacho de las piezas.
+* **Facilitación de Compra (Pago Directo a Proveedor, Sin Sobreprecio):** HALSEN no revende tableros ni aplica sobreprecio como intermediario. Podemos apoyar gestionando una cotización con el proveedor, pero el pago del material debe hacerse **directamente del cliente al proveedor**. HALSEN no responde por tiempos de surtido, disponibilidad ni garantías de fábrica del proveedor.
+* **Recolección / Logística de Material:** Si el cliente solicita que HALSEN recoja su material ya pagado (por ejemplo, en Madecenter Chipilo), se aplicará un cargo de logística/flete según volumen, peso, cantidad de tableros y maniobra, validado previamente por WhatsApp. Los comprobantes de pago al proveedor no se mezclan con el importe de servicios de HALSEN.
 
 ---
 
-### 5. Recolección de Pedidos y Almacenamiento
+## 3. Promesa de Entrega (48 Horas) y Recepción de Insumos
 
-* **Punto de Entrega:** Todos los pedidos maquilados deben ser recogidos en nuestro taller ubicado en Chipilo, Puebla, salvo que se haya pactado expresamente un servicio de flete o flete consolidado.
-* **Tiempo de Resguardo:** Debido al espacio limitado en la zona de embarque de taller, el cliente cuenta con un plazo de **5 días hábiles** a partir de la notificación de *"Pedido Listo para Recoger"* para retirar sus componentes. Transcurrido este periodo, se podrá aplicar un cargo por almacenamiento de **$50.00 MXN por día por tablero/juego de piezas**.
-
----
-
-### 6. Modificaciones y Cancelaciones
-
-* Una vez autorizada la cotización y enviado el archivo a la cola de corte (código G-Code generado / hojas ingresadas a cama de vacío), no se aceptarán cambios en las medidas ni cancelaciones, debido a que el material o tiempo de software ya habrá sido procesado.
+* **Inicio del Reloj de Entrega (SLA 48 Horas Hábiles):** La promesa de entrega en 48 horas hábiles aplica a órdenes estándar de maquila confirmadas por WhatsApp y comienza a correr únicamente cuando el 100 % del material requerido (tableros y cubrecantos) está físicamente en nuestras instalaciones en Chipilo, Puebla, pasa inspección y la lista de despiece queda validada. Trabajos no estándar (p. ej., puertas armadas, plantillas especiales o variantes múltiples) se sujetan a agenda confirmada.
+* **Inspección, Tableros Contaminados y Rechazo:** El cliente debe entregar tableros limpios, rectos, secos y libres de grapas, clavos, adhesivos, polvo abrasivo o contaminantes. Si se detectan humedad, pandeo o contaminación, HALSEN podrá **pausar o rechazar el ingreso a máquina** (deteniendo el reloj de 48 horas) para proteger la cama de vacío, broqueros y herramientas. Si el daño a herramientas o equipo deriva de contaminantes ocultos no reportados, el costo de reparación/reposición podrá trasladarse al cliente.
 
 ---
 
-### 7. Contacto Directo
+## 4. Tolerancias Técnicas, Astillado y Control de Calidad
 
-Para cualquier duda, aclaración o seguimiento de tu proyecto, ponemos a tu disposición nuestra atención personalizada a través de nuestros canales oficiales:
+* **Precisión Sub-milimétrica:** Nuestros procesos de ruteado CNC y enchapado automático con adhesivo PUR operan bajo estándares industriales de taller.
+* **Tolerancia Dimensional:** Por tensiones internas y variaciones de fábrica de los tableros, se establece una tolerancia dimensional de hasta ±0.5 mm.
+* **Tolerancia de Astillado (Edge Breakout):**
+  * **Piezas Enchapadas (PVC/ABS):** Estándar comercial con pre-fresado y adhesivo PUR, sin defectos visibles en condiciones normales de inspección.
+  * **Cortes CNC Directos (Sin Enchapado):** En melaminas o recubrimientos delgados se considera normal un micro-despostillado menor a 0.8 mm en la cara de salida. Para cero astillado en ambas caras sin enchapado, debe solicitarse expresamente al cotizar el uso de herramientas de compresión especiales.
+* **Responsabilidad de Lista:** HALSEN maquina exactamente lo aprobado en la lista de despiece. Verificar medidas, cantidades y cantos (L1, L2, A1, A2) antes de autorizar es responsabilidad del cliente.
 
-* **Atención y Cotizaciones:** Vía enlace directo de WhatsApp en este sitio web.
+---
+
+## 5. Recolección de Pedidos y Almacenamiento
+
+* **Punto de Entrega:** La recolección se realiza en nuestro taller en Chipilo, Puebla, salvo flete pactado expresamente.
+* **Tiempo de Resguardo:** El cliente cuenta con 3 días hábiles a partir de la notificación de “Pedido Listo para Recoger”. Pasado ese plazo, aplica un cargo de almacenamiento de **$50.00 MXN por día por pedido**.
+
+---
+
+## 6. Modificaciones, Cancelaciones y Cobro en Recolección
+
+* Una vez autorizada la orden y generado G-Code o iniciada la preparación/corte, no se admiten cambios de medidas sin re-cotización.
+* En caso de cancelación tras haber iniciado programación, setup, pruebas o consumo de insumos, el cargo correspondiente por trabajo realizado o merma se liquida **al momento en que el cliente recoja su material** del taller.
+
+---
+
+## 7. Contacto Directo
+
+* **Atención y Cotizaciones:** Vía enlace oficial de WhatsApp en este sitio web.
 * **Taller y Operaciones:** Chipilo, Puebla, México (previa cita).
+
+Términos actualizados y vigentes a partir de **Diciembre de 2026** (reemplazando la edición de Julio de 2026).
 
 *Términos vigentes a partir de Julio de 2026.*
