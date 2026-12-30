@@ -1,0 +1,339 @@
+{{ define "main" }}
+{{ $phone := replace .Site.Params.contact_phone " " "" }}
+{{ $totalCount := 0 }}
+{{ range .Site.Data.faq.categories }}
+  {{ $totalCount = add $totalCount (len .items) }}
+{{ end }}
+
+{{/* Schema.org FAQPage Structured Data */}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {{- $first := true -}}
+    {{- range .Site.Data.faq.categories -}}
+      {{- range .items -}}
+        {{- if not $first }},{{ end -}}
+        {{- $first = false }}
+        {
+          "@type": "Question",
+          "name": {{ .question | jsonify }},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {{ .answer | jsonify }}
+          }
+        }
+      {{- end -}}
+    {{- end -}}
+  ]
+}
+</script>
+
+<div class="faq-page-wrapper">
+  <!-- 1. Hero / Header Section -->
+  <section class="faq-hero section-bg-sand">
+    <div class="container">
+      <div class="faq-hero-inner">
+        <span class="faq-badge">Centro de Ayuda y Respuestas Rápidas</span>
+        <h1 class="faq-title">{{ .Title }}</h1>
+        <p class="faq-subtitle">
+          Todo lo que necesitas saber sobre maquila de corte CNC, enchapado de cantos con adhesivo PUR, entrega en 48 horas y logística de materiales en Chipilo y Puebla.
+        </p>
+
+        <!-- Live Search Box -->
+        <div class="faq-search-container">
+          <div class="faq-search-box">
+            <svg class="faq-search-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"/>
+            </svg>
+            <input 
+              type="search" 
+              id="faq-search-input" 
+              class="faq-search-input" 
+              placeholder="Buscar por palabra clave (ej. melamina, 48 horas, anticipo, envíos, precio)..." 
+              aria-label="Buscar preguntas frecuentes"
+              autocomplete="off"
+            >
+            <button type="button" id="faq-search-clear" class="faq-search-clear" aria-label="Limpiar búsqueda" style="display: none;">✕</button>
+          </div>
+          <div class="faq-search-meta">
+            <span id="faq-match-count" class="faq-match-count">{{ $totalCount }} preguntas disponibles</span>
+            <div class="faq-toggle-all">
+              <button type="button" id="faq-expand-all" class="faq-text-btn">Expandir todas</button>
+              <span class="faq-divider">•</span>
+              <button type="button" id="faq-collapse-all" class="faq-text-btn">Colapsar todas</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Pills Filter -->
+        <div class="faq-category-pills" role="tablist" aria-label="Filtrar por categoría">
+          <button type="button" class="faq-pill is-active" data-category="all" role="tab" aria-selected="true">
+            Todas las categorías
+          </button>
+          {{ range .Site.Data.faq.categories }}
+          <button type="button" class="faq-pill" data-category="{{ .id }}" role="tab" aria-selected="false">
+            {{ if eq .id "ubicacion" }}📍{{ else if eq .id "materiales" }}🪵{{ else if eq .id "precios" }}⏱️{{ else if eq .id "cotizacion" }}⚙️{{ end }}
+            {{ .title }}
+          </button>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. FAQ Accordion Section -->
+  <section class="section faq-content-section">
+    <div class="container faq-container">
+      
+      <!-- No search results state -->
+      <div id="faq-empty-state" class="faq-empty-state" style="display: none;">
+        <div class="faq-empty-icon">🔍</div>
+        <h3>No encontramos preguntas con esa búsqueda</h3>
+        <p>Intenta con otros términos como <em>corte</em>, <em>cubrecanto</em>, <em>mdf</em> o <em>envío</em>. Si tienes una consulta específica, escríbenos directamente:</p>
+        <a href="https://wa.me/52{{ replace .Site.Params.contact_phone " " "" }}?text=Hola%20HALSEN,%20tengo%20una%20duda%20que%20no%20encontr%C3%A9%20en%20el%20sitio:" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Preguntar por WhatsApp
+        </a>
+      </div>
+
+      <!-- Categories Loop -->
+      <div id="faq-accordion-root" class="faq-categories-wrapper">
+        {{ range .Site.Data.faq.categories }}
+        {{ $catId := .id }}
+        <div class="faq-category-group" data-category-group="{{ .id }}" id="cat-{{ .id }}">
+          <div class="faq-category-header">
+            <span class="faq-category-icon">
+              {{ if eq .id "ubicacion" }}📍{{ else if eq .id "materiales" }}🪵{{ else if eq .id "precios" }}⏱️{{ else if eq .id "cotizacion" }}⚙️{{ end }}
+            </span>
+            <h2 class="faq-category-title">{{ .title }}</h2>
+          </div>
+
+          <div class="faq-items-list">
+            {{ range .items }}
+            <details class="faq-item" id="{{ .id }}" data-category="{{ $catId }}">
+              <summary class="faq-question">
+                <span class="faq-question-text">{{ .question }}</span>
+                <span class="faq-icon-toggle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20">
+                    <path fill="currentColor" d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"/>
+                  </svg>
+                </span>
+              </summary>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  <p>{{ .answer }}</p>
+                  
+                  <div class="faq-item-footer">
+                    <button type="button" class="faq-copy-link-btn" data-faq-id="{{ .id }}" title="Copiar enlace a esta pregunta">
+                      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                        <path fill="currentColor" d="M10.59,13.41C11,13.8 11,14.44 10.59,14.83C10.2,15.22 9.56,15.22 9.17,14.83C7.22,12.88 7.22,9.71 9.17,7.76V7.76L12.71,4.22C14.66,2.27 17.83,2.27 19.78,4.22C21.73,6.17 21.73,9.34 19.78,11.29L18.29,12.78C18.3,11.96 18.17,11.14 17.89,10.36L18.36,9.88C19.54,8.71 19.54,6.81 18.36,5.64C17.19,4.46 15.29,4.46 14.12,5.64L10.59,9.17C9.41,10.34 9.41,12.24 10.59,13.41M13.41,9.17C13,8.78 13,8.14 13.41,7.75C13.8,7.36 14.44,7.36 14.83,7.75C16.78,9.7 16.78,12.87 14.83,14.82L11.29,18.36C9.34,20.31 6.17,20.31 4.22,18.36C2.27,16.41 2.27,13.24 4.22,11.29L5.71,9.8C5.7,10.62 5.83,11.44 6.11,12.22L5.64,12.7C4.46,13.87 4.46,15.77 5.64,16.95C6.81,18.12 8.71,18.12 9.88,16.95L13.41,13.41C14.59,12.24 14.59,10.34 13.41,9.17Z"/>
+                      </svg>
+                      <span>Copiar enlace</span>
+                    </button>
+                    <a href="https://wa.me/52{{ $phone }}?text=Hola%20HALSEN,%20tengo%20una%20duda%20sobre%20esto:%20{{ .question | urlquery }}" target="_blank" rel="noopener noreferrer" class="faq-whatsapp-link">
+                      Preguntar por WhatsApp 💬
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </details>
+            {{ end }}
+          </div>
+        </div>
+        {{ end }}
+      </div>
+
+      <!-- 3. Bottom CTA Help Card -->
+      <div class="faq-help-card">
+        <div class="faq-help-content">
+          <div class="faq-help-badge">Soporte Técnico Especializado</div>
+          <h2 class="faq-help-title">¿Tienes una lista de corte o una consulta técnica diferente?</h2>
+          <p class="faq-help-text">
+            No pierdas tiempo: envíanos fotos de tus planos, croquis a mano o despieces en Excel. Te calculamos nesting y cotización formal de inmediato.
+          </p>
+          <div class="faq-help-actions">
+            <a href="https://wa.me/52{{ replace .Site.Params.contact_phone " " "" }}?text=Hola%20HALSEN,%20quisiera%20asesor%C3%ADa%20para%20un%20proyecto%20de%20maquila:" target="_blank" rel="noopener noreferrer" class="btn btn-primary faq-btn-whatsapp">
+              <svg style="width: 20px; height: 20px; fill: currentColor; margin-right: 8px;" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.42 9.864-9.864.002-2.637-1.03-5.114-2.905-6.99C16.559 1.875 14.09 1.84 11.452 1.84H11.45c-5.437 0-9.863 4.421-9.867 9.864 0 1.772.475 3.5 1.376 5.01l-.994 3.635 3.725-.976h.008zm11.751-6.13c-.301-.15-1.78-.879-2.052-.978-.272-.098-.47-.147-.667.149-.197.296-.764.978-.936 1.176-.172.197-.344.221-.645.072-1.066-.534-1.878-.979-2.62-2.261-.197-.339.197-.315.562-1.04.06-.121.03-.227-.015-.316-.045-.09-.395-.953-.541-1.306-.142-.343-.287-.296-.395-.301-.102-.005-.22-.006-.339-.006-.12 0-.315.045-.48.225-.165.18-.63.616-.63 1.503 0 .887.645 1.744.735 1.864.09.12 1.27 1.94 3.078 2.719.43.185.765.295 1.026.378.431.137.823.118 1.133.072.346-.051 1.781-.728 2.032-1.431.25-.703.25-1.306.175-1.431-.075-.125-.272-.197-.573-.347z"/>
+              </svg>
+              Escribir a WhatsApp
+            </a>
+            <a href="/#quote" class="btn btn-outline">Probar Estimador Online</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- FAQ Client-Side Interactive Controller -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const searchInput = document.getElementById('faq-search-input');
+  const searchClear = document.getElementById('faq-search-clear');
+  const matchCount = document.getElementById('faq-match-count');
+  const emptyState = document.getElementById('faq-empty-state');
+  const accordionRoot = document.getElementById('faq-accordion-root');
+  const pills = document.querySelectorAll('.faq-pill');
+  const items = document.querySelectorAll('.faq-item');
+  const categoryGroups = document.querySelectorAll('.faq-category-group');
+  const expandAllBtn = document.getElementById('faq-expand-all');
+  const collapseAllBtn = document.getElementById('faq-collapse-all');
+  const copyButtons = document.querySelectorAll('.faq-copy-link-btn');
+
+  let activeCategory = 'all';
+
+  // Normalize string for accent-insensitive search
+  const normalize = (str) => {
+    return (str || '')
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .trim();
+  };
+
+  // Filter items based on query and category
+  const filterFAQ = () => {
+    const query = normalize(searchInput.value);
+    let visibleCount = 0;
+
+    if (query.length > 0) {
+      searchClear.style.display = 'block';
+    } else {
+      searchClear.style.display = 'none';
+    }
+
+    categoryGroups.forEach(group => {
+      const groupCat = group.getAttribute('data-category-group');
+      const matchesCategory = (activeCategory === 'all' || activeCategory === groupCat);
+
+      let groupHasVisibleItems = false;
+      const groupItems = group.querySelectorAll('.faq-item');
+
+      groupItems.forEach(item => {
+        const questionText = normalize(item.querySelector('.faq-question-text')?.textContent);
+        const answerText = normalize(item.querySelector('.faq-answer-inner p')?.textContent);
+        
+        const matchesQuery = !query || questionText.includes(query) || answerText.includes(query);
+        const shouldShow = matchesCategory && matchesQuery;
+
+        if (shouldShow) {
+          item.style.display = '';
+          visibleCount++;
+          groupHasVisibleItems = true;
+          // Auto expand matched item if there is an active search query
+          if (query.length >= 3) {
+            item.open = true;
+          }
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      // Show/hide category heading depending on visible children
+      group.style.display = groupHasVisibleItems ? '' : 'none';
+    });
+
+    // Update match count label
+    if (visibleCount === 0) {
+      emptyState.style.display = 'block';
+      accordionRoot.style.display = 'none';
+      matchCount.textContent = '0 preguntas encontradas';
+    } else {
+      emptyState.style.display = 'none';
+      accordionRoot.style.display = '';
+      matchCount.textContent = visibleCount === 1 ? '1 pregunta encontrada' : `${visibleCount} preguntas disponibles`;
+    }
+  };
+
+  // Search input events
+  if (searchInput) {
+    searchInput.addEventListener('input', filterFAQ);
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      searchInput.focus();
+      filterFAQ();
+    });
+  }
+
+  // Category filter pills
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      pills.forEach(p => {
+        p.classList.remove('is-active');
+        p.setAttribute('aria-selected', 'false');
+      });
+      pill.classList.add('is-active');
+      pill.setAttribute('aria-selected', 'true');
+      activeCategory = pill.getAttribute('data-category');
+      filterFAQ();
+    });
+  });
+
+  // Expand / Collapse All
+  if (expandAllBtn) {
+    expandAllBtn.addEventListener('click', () => {
+      items.forEach(item => {
+        if (item.style.display !== 'none') {
+          item.open = true;
+        }
+      });
+    });
+  }
+
+  if (collapseAllBtn) {
+    collapseAllBtn.addEventListener('click', () => {
+      items.forEach(item => {
+        item.open = false;
+      });
+    });
+  }
+
+  // Copy Direct Link to Question
+  copyButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const faqId = btn.getAttribute('data-faq-id');
+      const targetUrl = new URL(window.location.href);
+      targetUrl.hash = faqId;
+
+      navigator.clipboard.writeText(targetUrl.href).then(() => {
+        const textSpan = btn.querySelector('span');
+        const origText = textSpan.textContent;
+        textSpan.textContent = '¡Enlace copiado!';
+        btn.classList.add('is-copied');
+        setTimeout(() => {
+          textSpan.textContent = origText;
+          btn.classList.remove('is-copied');
+        }, 2200);
+      }).catch(() => {
+        window.location.hash = faqId;
+      });
+    });
+  });
+
+  // Auto-open if URL has hash anchor (e.g. #costo-corte-enchapado)
+  const openHashItem = () => {
+    const hash = window.location.hash ? window.location.hash.substring(1) : '';
+    if (hash) {
+      const targetItem = document.getElementById(hash);
+      if (targetItem && targetItem.classList.contains('faq-item')) {
+        targetItem.open = true;
+        setTimeout(() => {
+          targetItem.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          targetItem.classList.add('faq-item-highlight');
+          setTimeout(() => {
+            targetItem.classList.remove('faq-item-highlight');
+          }, 2500);
+        }, 200);
+      }
+    }
+  };
+
+  openHashItem();
+  window.addEventListener('hashchange', openHashItem);
+});
+</script>
+{{ end }}

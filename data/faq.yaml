@@ -1,0 +1,55 @@
+categories:
+  - id: ubicacion
+    title: Ubicación, Horarios y Envíos
+    items:
+      - id: ubicacion-planta
+        question: "¿Dónde está ubicado el taller de HALSEN y cuál es el horario de atención?"
+        answer: "Estamos en Reforma 335, zona industrial de Chipilo, Puebla (a aproximadamente 20 minutos de Zavaleta, Lomas de Angelópolis y Cholula). Atendemos en planta de lunes a viernes de 8:30 a 17:00 hrs, previa cita, para recibirte y coordinar tus materiales o entregas."
+      - id: envios-foraneos
+        question: "¿Hacen envíos fuera de Puebla?"
+        answer: "Sí. Aunque la mayoría de nuestros clientes recogen sus piezas en nuestra planta en Chipilo, hemos realizado envíos de cortes y piezas de melamina a ciudades como CDMX, Xalapa y Mérida. Solo compártenos tu código postal y lista de cortes para cotizar el flete según el peso y empaque."
+
+  - id: materiales
+    title: Materiales y Proveedores
+    items:
+      - id: venden-melamina
+        question: "¿Venden melamina, MDF o tableros directamente?"
+        answer: "No. En HALSEN nos enfocamos 100% en la maquila de corte CNC y enchapado de cantos para no actuar como intermediarios ni cobrarte sobreprecios. Tú compras el material de la marca y tono que prefieras con tu proveedor (Panelart, Ferandy, Centro Madedero, Madecenter, Maderería Yescas, etc.), y muchos de ellos pueden entregarlo directo en nuestra planta en Chipilo."
+      - id: cubrecanto-incluido
+        question: "¿Tengo que entregar también el cubrecanto?"
+        answer: "En color blanco solemos tener existencia en taller, pero en tonos madera hay demasiadas variantes para mantener stock de todos. Si compras tus tableros en tiendas como Panelart o Madecenter, ahí mismo te venden el cubrecanto por metro o rollo y pueden enviarlo junto con tus hojas."
+      - id: que-materiales-cortan
+        question: "¿Qué materiales pueden cortar en CNC?"
+        answer: "Trabajamos corte CNC en melaminas, MDF, triplay, enchapados, madera sólida (como pino), PVC, acrílico y Alucobond. Nuestra capacidad máxima de corte por hoja es de 2 × 3 metros."
+
+  - id: precios
+    title: Precios, Mínimos y Tiempos de Entrega
+    items:
+      - id: costo-corte-enchapado
+        question: "¿Cuánto cuesta el corte CNC y el enchapado de cubrecanto?"
+        answer: "El corte CNC se cobra por minuto de maquinado ($10.00 MXN/min, incluyendo preparación y cambio de hoja/broca); en promedio, una hoja de melamina de 1.22 × 2.44 m ronda entre $130 y $175 MXN según cantidad y complejidad. La programación y nesting cuesta $75.00 MXN por cada 3 hojas. La aplicación de cubrecanto PVC en enchapadora industrial (cantos rectos) es de $11.50 MXN por metro lineal. Precios sin material y antes de IVA."
+      - id: pedido-minimo
+        question: "¿Manejan pedido mínimo de hojas o piezas?"
+        answer: "No hay mínimo de piezas ni de tableros: si necesitas cortar solo 1 o 2 piezas, sin problema lo hacemos. Para trabajos pequeños aplica un cobro mínimo de maquila de $350.00 MXN (más IVA, sin material), que ya incluye programación y preparación de archivo."
+      - id: tiempo-entrega-48h
+        question: "¿Cómo funciona la entrega en 48 horas hábiles?"
+        answer: "Las 48 horas hábiles comienzan a contar en cuanto se cumplen dos condiciones: 1) apruebas tu cotización formal y 2) tu material completo llega a nuestra planta en Chipilo. Una vez cortadas, enchapadas y etiquetadas tus piezas, puedes pasar a recogerlas."
+      - id: forma-pago-anticipo
+        question: "¿Se requiere anticipo para corte CNC y enchapado?"
+        answer: "Para servicio estándar de maquila (corte CNC y enchapado) no pedimos anticipo; se liquida contra entrega al terminar tus piezas. En proyectos que incluyen modelado 3D o ingeniería de despiece, el modelado sí se cubre al 100% para arrancar."
+
+  - id: cotizacion
+    title: Cómo Cotizar y Proceso Técnico
+    items:
+      - id: formato-lista-cortes
+        question: "¿En qué formato debo enviar mi lista de cortes?"
+        answer: "Nos sirve desde una foto clara de tu libreta, un croquis, PDF, Excel o CSV (también puedes usar nuestro estimador en halsen.mx). Solo incluye medidas exactas (indicando si son mm o cm), cantidad, tipo de material y espesor, sentido de veta (si aplica) y qué cantos llevan cubrecanto."
+      - id: diferencia-hojas-cnc
+        question: "¿Por qué el cálculo de hojas en CNC puede variar respecto a una sierra escuadradora?"
+        answer: "En router CNC usamos broca de compresión de 6 mm (para lograr cero despostillado en ambas caras), dejando márgenes de 10 mm perimetrales y 8 mm entre piezas. En cambio, muchos programas de sierra contemplan disco de 3 mm, lo que ocasionalmente puede cambiar el total de hojas requeridas."
+      - id: modelado-3d-despiece
+        question: "¿Hacen despiece o modelado 3D si solo tengo las medidas del espacio?"
+        answer: "Sí. Si aún no tienes lista de cortes, ofrecemos modelado 3D y despiece automático con un costo adicional aparte de la maquila (como referencia, desde $850 MXN en proyectos compactos hasta $1,500–$2,000+ MXN en cocinas integrales más amplias). Incluso podemos diseñar el mueble para que lo armes tú mismo sin carpintero."
+      - id: cantos-curvos-pieza-pequena
+        question: "¿Aplican cubrecanto en piezas curvas o redondas?"
+        answer: "Nuestra enchapadora industrial neumática aplica cubrecanto únicamente en cantos rectos. Para piezas curvas o circulares, el enchapado se realiza de manera manual."
